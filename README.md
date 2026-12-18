@@ -15,6 +15,8 @@ Aplicación Django para concentrar el trabajo del analista consolidador de ajust
 
 La V1 no contabiliza en SAP, no modifica Oracle y no integra SIAC ni Nintex.
 
+Los recursos CSS y JavaScript locales se publican con WhiteNoise cuando el portal se ejecuta mediante Waitress.
+
 ## Desarrollo en macOS
 
 ```bash
