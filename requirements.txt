@@ -1,0 +1,6 @@
+Django==5.2.20
+openpyxl==3.1.5
+py7zr==1.1.4
+python-dotenv==1.2.4
+waitress==3.0.2
+oracledb>=3.4,<4

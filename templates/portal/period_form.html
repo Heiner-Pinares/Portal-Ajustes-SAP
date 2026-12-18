@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="narrow"><p class="eyebrow">Configuración</p><h1>Nuevo periodo</h1><p>Use una ruta local, Z: o UNC accesible por la cuenta que ejecutará el portal.</p><form method="post" class="panel stack">{% csrf_token %}{{ form.as_p }}<button class="primary">Guardar periodo</button></form></div>{% endblock %}

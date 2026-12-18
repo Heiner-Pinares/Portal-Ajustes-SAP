@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portal de Ajustes SAP{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portal/app.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">C</span><span>Portal de Ajustes SAP<small>Control y Mejoras de Facturación</small></span></a>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'dashboard' %}">Bandeja</a>
+        <a href="{% url 'batch_list' %}">Lotes</a>
+        <a href="{% url 'observation_list' %}">Observaciones</a>
+        <a href="{% url 'load_list' %}">Cargas SAP</a>
+        <a href="{% url 'audit_list' %}">Auditoría</a>
+      </nav>
+      <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}<button class="link-button">Salir</button></form>
+    {% endif %}
+  </header>
+  <main>
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

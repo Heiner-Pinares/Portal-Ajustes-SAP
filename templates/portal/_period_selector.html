@@ -1,0 +1,6 @@
+<form method="get" class="period-selector">
+  <label>Periodo</label>
+  <select name="period" onchange="this.form.submit()">
+    {% for item in periods %}<option value="{{ item.pk }}" {% if period.pk == item.pk %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select>
+</form>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ingresar{% endblock %}
+{% block content %}
+<section class="login-card">
+  <p class="eyebrow">Acceso corporativo</p>
+  <h1>Portal de Ajustes SAP</h1>
+  <p>Ingrese con su usuario autorizado. La ejecución en SAP permanece separada del portal.</p>
+  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="primary" type="submit">Ingresar</button></form>
+</section>
+{% endblock %}

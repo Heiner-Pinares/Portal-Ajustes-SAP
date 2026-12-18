@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow">Bandeja del consolidador</p><h1>Recepción y control de ajustes</h1><p>El portal muestra excepciones; los originales permanecen sin cambios.</p></div>
+  <div class="head-actions">{% include "portal/_period_selector.html" %}{% if perms.portal.add_period %}<a class="secondary" href="{% url 'period_create' %}">Nuevo periodo</a>{% endif %}</div>
+</div>
+{% if period %}
+<div class="mode-banner {{ period.mode|lower }}"><strong>{{ period.get_mode_display }}</strong><span>{{ period.source_root|default:"Ruta no configurada" }}</span></div>
+<section class="kpis">
+  <article><span>Lotes detectados</span><strong>{{ stats.batches }}</strong></article>
+  <article><span>Conformes</span><strong>{{ stats.available }}</strong></article>
+  <article><span>Observados</span><strong>{{ stats.observed }}</strong></article>
+  <article><span>Pendientes externos</span><strong>{{ stats.pending }}</strong></article>
+  <article><span>Importe identificado</span><strong>S/ {{ stats.amount|floatformat:2 }}</strong></article>
+</section>
+<section class="workflow"><span class="active">1 Recepción</span><span>2 Validaciones</span><span>3 Preparar carga</span><span>4 Confirmar SAP</span><span>5 Consolidado</span></section>
+<div class="two-columns">
+  <section class="panel">
+    <div class="panel-head"><div><h2>Últimos lotes</h2><p>Ordenados para revisión operativa</p></div><a href="{% url 'batch_list' %}?period={{ period.pk }}">Ver todos</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Lote</th><th>Analista</th><th>Serie</th><th>Validación</th><th>Importe</th></tr></thead><tbody>
+      {% for batch in recent_batches %}<tr><td><a href="{% url 'batch_detail' batch.pk %}">{{ batch.code }}</a><small>{{ batch.title|truncatechars:44 }}</small></td><td>{{ batch.analyst|default:"-" }}</td><td>{{ batch.series }}</td><td><span class="status {{ batch.validation_state|lower }}">{{ batch.get_validation_state_display }}</span></td><td>S/ {{ batch.amount_total|default:0|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5" class="empty">Sin lotes. Configure la ruta y sincronice.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <aside class="panel">
+    <div class="panel-head"><div><h2>Sincronización</h2><p>Lectura incremental y por hash</p></div></div>
+    {% if last_sync %}<dl class="summary-list"><div><dt>Estado</dt><dd>{{ last_sync.get_status_display }}</dd></div><div><dt>Detectados</dt><dd>{{ last_sync.detected }}</dd></div><div><dt>Nuevos / actualizados</dt><dd>{{ last_sync.new }} / {{ last_sync.updated }}</dd></div><div><dt>Duplicados exactos</dt><dd>{{ last_sync.duplicated }}</dd></div><div><dt>Errores</dt><dd>{{ last_sync.errors }}</dd></div></dl>{% endif %}
+    {% if perms.portal.add_syncrun %}<form method="post" action="{% url 'sync_period' period.pk %}">{% csrf_token %}<button class="primary full" type="submit">Sincronizar ahora</button></form>{% endif %}
+    <a class="secondary full" href="{% url 'consolidated_export' period.pk %}">Exportar consolidado CSV</a>
+  </aside>
+</div>
+{% else %}<section class="empty-state"><h2>Registre el primer periodo</h2><a class="primary" href="{% url 'period_create' %}">Nuevo periodo</a></section>{% endif %}
+{% endblock %}
